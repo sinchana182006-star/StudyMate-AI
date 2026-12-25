@@ -52,3 +52,26 @@ Your data is stored in a local SQLite database at `instance/studymate.db` (creat
 - Only text-based PDFs are supported (scanned/image PDFs have no extractable text).
 - Very long notes are truncated to roughly the first 12,000 characters when sent to the AI.
 - Uploaded PDFs and their text are stored in the local database, linked to your account. Deleting a conversation removes its PDF, text, chat and exam data.
+---
+
+## 🖥️ Project Screenshots
+
+### 🔐 Login Page
+![Login](screenshots/login.png)
+
+### 📊 Dashboard
+![Dashboard](screenshots/Dashboard.png)
+
+### 📤 Upload Notes
+![Upload Notes](screenshots/upload.png)
+
+### 📝 Summarize Notes
+![Summary](screenshots/summary.png)
+
+### 🤖 Ask AI
+![Ask AI](screenshots/askai.png)
+
+### 🎯 Exam Preparation
+![Exam Preparation](screenshots/exam.png)
+
+---
