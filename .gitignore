@@ -1,0 +1,12 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+
+# Local database, uploaded notes and generated session secret
+instance/
+*.db
+*.sqlite3

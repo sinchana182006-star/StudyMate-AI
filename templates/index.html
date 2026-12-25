@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyMate AI – Your Intelligent Study Companion</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <!-- Icon set (Feather-style line icons) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><line x1="22" y1="10" x2="22" y2="16"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></symbol>
+      <symbol id="i-summary" viewBox="0 0 24 24"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+      <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+      <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
+
+    </defs>
+  </svg>
+
+  <div class="layout">
+    <!-- Sidebar: navigation, recent conversations, logout -->
+    <aside class="sidebar">
+      <div class="logo">
+        <span class="logo-mark"><svg class="ico"><use href="#i-cap"/></svg></span>
+        <span>StudyMate AI</span>
+      </div>
+      <nav class="nav">
+        <button class="nav-item active" aria-current="page" data-nav="dashboard"><svg class="ico"><use href="#i-home"/></svg><span>Dashboard</span></button>
+        <button class="nav-item" data-nav="upload"><svg class="ico"><use href="#i-upload"/></svg><span>Upload Notes</span></button>
+        <button class="nav-item" data-nav="summarize"><svg class="ico"><use href="#i-summary"/></svg><span>Summarize Notes</span></button>
+        <button class="nav-item" data-nav="ask"><svg class="ico"><use href="#i-chat"/></svg><span>Ask AI</span></button>
+        <button class="nav-item" data-nav="exam"><svg class="ico"><use href="#i-award"/></svg><span>Exam Preparation</span></button>
+      </nav>
+      <div class="recent-section">
+        <div class="recent-title">Recent Conversations</div>
+        <div id="recent-list" class="recent-list"><p class="recent-empty">No conversations yet.</p></div>
+      </div>
+      <div class="sidebar-footer">
+        <div class="user-line" title="{{ user.email }}">{{ user.name }}</div>
+        <form method="post" action="{{ url_for('logout') }}" id="logout-form">
+          <button type="submit" class="logout-btn"><svg class="ico"><use href="#i-logout"/></svg><span>Logout</span></button>
+        </form>
+        <div class="powered">Powered by IBM Granite on watsonx.ai</div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div id="banner" class="banner hidden"></div>
+
+      <!-- Dashboard (first page after login) -->
+      <section class="screen active" id="screen-dashboard">
+        <div class="welcome">
+          <h1>Welcome to StudyMate AI</h1>
+          <p>Your Intelligent Study Companion</p>
+        </div>
+
+        <div class="dash-stats">
+          <div class="card stat-card">
+            <span class="stat-icon"><svg class="ico"><use href="#i-file"/></svg></span>
+            <div><div class="stat-num" id="stat-notes">0</div><div class="stat-label">Total Uploaded Notes</div></div>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-icon"><svg class="ico"><use href="#i-clock"/></svg></span>
+            <div><div class="stat-num" id="stat-sessions">0</div><div class="stat-label">Recent Study Sessions <small>(last 7 days)</small></div></div>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-icon"><svg class="ico"><use href="#i-sparkle"/></svg></span>
+            <div><div class="stat-num" id="stat-activities">0</div><div class="stat-label">Study Activities</div></div>
+          </div>
+        </div>
+
+        <div class="section-head"><h2>Quick Access</h2></div>
+        <div class="quick-grid">
+          <button type="button" class="card quick-card" data-nav="upload">
+            <span class="stat-icon"><svg class="ico"><use href="#i-upload"/></svg></span>
+            <span class="quick-title">Upload Notes</span><span class="quick-sub">Add a new PDF</span>
+          </button>
+          <button type="button" class="card quick-card" data-nav="summarize">
+            <span class="stat-icon"><svg class="ico"><use href="#i-summary"/></svg></span>
+            <span class="quick-title">Summarize Notes</span><span class="quick-sub">Get key points fast</span>
+          </button>
+          <button type="button" class="card quick-card" data-nav="ask">
+            <span class="stat-icon"><svg class="ico"><use href="#i-chat"/></svg></span>
+            <span class="quick-title">Ask AI</span><span class="quick-sub">Chat with your notes</span>
+          </button>
+          <button type="button" class="card quick-card" data-nav="exam">
+            <span class="stat-icon"><svg class="ico"><use href="#i-award"/></svg></span>
+            <span class="quick-title">Exam Preparation</span><span class="quick-sub">Practice and revise</span>
+          </button>
+        </div>
+
+        <div class="section-head"><h2>Recent Activity</h2></div>
+        <div class="card recent-card" id="recent-activity"></div>
+      </section>
+
+      <!-- Upload Notes -->
+      <section class="screen" id="screen-upload">
+        <div class="section-head">
+          <h2>Upload Your Notes</h2>
+          <p>Upload your PDF study materials</p>
+        </div>
+
+        <form id="upload-form" class="card dropzone" novalidate>
+          <span class="pdf-icon"><svg class="ico"><use href="#i-file"/></svg><b>PDF</b></span>
+          <div class="dropzone-title">Drag &amp; Drop PDF Here</div>
+          <div class="dropzone-or">OR</div>
+          <input type="file" id="file" accept="application/pdf" hidden>
+          <button type="button" id="browse-btn" class="btn">Choose PDF</button>
+          <div class="dropzone-sub">Supported format: PDF</div>
+          <div id="selected-file" class="selected-file hidden"></div>
+          <button type="submit" id="upload-btn" class="btn btn-large">Upload Notes</button>
+        </form>
+        <p id="upload-status" class="status"></p>
+
+        <div id="file-card" class="card file-card hidden">
+          <span class="file-icon"><svg class="ico"><use href="#i-file"/></svg></span>
+          <div class="file-info">
+            <div id="file-name" class="file-name"></div>
+            <div id="file-meta" class="file-meta"></div>
+          </div>
+          <span class="badge"><svg class="ico"><use href="#i-check"/></svg> Upload successful</span>
+        </div>
+
+        <details id="preview-box" class="card panel hidden">
+          <summary>Extracted text preview</summary>
+          <pre id="preview"></pre>
+        </details>
+
+        <div id="upload-actions" class="upload-actions hidden">
+          <button id="upload-summarize-btn" class="btn btn-large" type="button">
+            <svg class="ico"><use href="#i-summary"/></svg> Summarize Notes
+          </button>
+        </div>
+      </section>
+
+      <!-- Summarize Notes -->
+      <section class="screen" id="screen-summarize">
+        <div class="page-head">
+          <h1>Summarize Notes</h1>
+          <p>Get an overview, key points and more, shown in a popup.</p>
+        </div>
+        <div class="card action-card">
+          <p class="hint need-notes">Upload your notes first to use this feature. <button class="link-btn" data-nav="upload">Go to Upload Notes</button></p>
+          <button id="summarize-btn" class="btn" disabled>Summarize</button>
+        </div>
+      </section>
+
+      <!-- Ask AI -->
+      <section class="screen" id="screen-ask">
+        <div class="ask-top">
+          <div class="ask-file hidden" id="ask-file"><svg class="ico"><use href="#i-file"/></svg><span id="ask-file-name"></span></div>
+          <button id="back-to-summary" class="link-btn" type="button">&larr; Back to Summary</button>
+        </div>
+        <div class="page-head">
+          <h1>Your AI Companion</h1>
+          <p>Understand your notes in a smarter way.</p>
+        </div>
+        <p class="hint need-notes">Upload your notes first to use this feature. <button class="link-btn" data-nav="upload">Go to Upload Notes</button></p>
+
+        <!-- Special AI tools -->
+        <div class="tool-grid">
+          <div class="card tool-card" data-tool="explain" data-label="Explain This Topic">
+            <div class="tool-top">
+              <span class="tool-icon"><svg class="ico"><use href="#i-bulb"/></svg></span>
+              <div><h3>Explain This Topic</h3><p>Explain difficult concepts in simple language.</p></div>
+            </div>
+            <textarea class="tool-input" rows="2" placeholder="Type a topic or paste text from your notes..."></textarea>
+            <p class="tool-error"></p>
+            <button type="button" class="btn tool-btn" disabled>Explain</button>
+          </div>
+
+          <div class="card tool-card" data-tool="examples" data-label="Real-Life Examples">
+            <div class="tool-top">
+              <span class="tool-icon"><svg class="ico"><use href="#i-layers"/></svg></span>
+              <div><h3>Real-Life Examples</h3><p>Give practical examples based on uploaded notes.</p></div>
+            </div>
+            <textarea class="tool-input" rows="2" placeholder="Type a topic or paste text from your notes..."></textarea>
+            <p class="tool-error"></p>
+            <button type="button" class="btn tool-btn" disabled>Give Examples</button>
+          </div>
+
+          <div class="card tool-card" data-tool="simplify" data-label="Simplify My Notes">
+            <div class="tool-top">
+              <span class="tool-icon"><svg class="ico"><use href="#i-sparkle"/></svg></span>
+              <div><h3>Simplify My Notes</h3><p>Rewrite difficult content in easy language.</p></div>
+            </div>
+            <textarea class="tool-input" rows="2" placeholder="Paste the text to simplify (leave empty to simplify your whole notes)..."></textarea>
+            <p class="tool-error"></p>
+            <button type="button" class="btn tool-btn" disabled>Simplify</button>
+          </div>
+
+          <div class="card tool-card" data-tool="translate" data-label="Translate Explanation">
+            <div class="tool-top">
+              <span class="tool-icon"><svg class="ico"><use href="#i-globe"/></svg></span>
+              <div><h3>Translate Explanation</h3><p>Translate explanations into the selected language.</p></div>
+            </div>
+            <textarea class="tool-input" rows="2" placeholder="Type a topic or paste text from your notes..."></textarea>
+            <select class="tool-lang" aria-label="Language">
+              <option>Hindi</option>
+              <option>Kannada</option>
+              <option>Tamil</option>
+              <option>Telugu</option>
+              <option>Malayalam</option>
+              <option>Marathi</option>
+              <option>Bengali</option>
+              <option>Spanish</option>
+              <option>French</option>
+              <option>German</option>
+            </select>
+            <p class="tool-error"></p>
+            <button type="button" class="btn tool-btn" disabled>Translate</button>
+          </div>
+        </div>
+
+        <!-- Normal chat (separate from the tools) -->
+        <div class="card ask-chat-card">
+          <h2 class="chat-heading">Chat with your notes</h2>
+          <div id="answer" class="chat ask-chat"></div>
+          <form id="ask-form" class="chat-form">
+            <input type="text" id="question" placeholder="Ask something about your notes..." required autocomplete="off">
+            <button type="submit" id="ask-btn" class="btn" disabled><svg class="ico"><use href="#i-send"/></svg> Send</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Exam Preparation -->
+      <section class="screen" id="screen-exam">
+        <div class="page-head">
+          <h1>Exam Preparation</h1>
+          <p>Practice, revise and test your knowledge using your uploaded notes.</p>
+        </div>
+        <p class="hint need-notes">Upload your notes first to use this feature. <button class="link-btn" data-nav="upload">Go to Upload Notes</button></p>
+
+        <div class="ex-grid">
+          <div class="card ex-card" data-kind="questions">
+            <div class="ex-top">
+              <span class="ex-icon"><svg class="ico"><use href="#i-file"/></svg></span>
+              <div><h3>Important Questions</h3><p>Likely exam questions with model answers, by marks.</p></div>
+            </div>
+            <label class="ex-control">Mark category
+              <select class="ex-select" data-opt="marks" aria-label="Mark category">
+                <option value="2">2 Marks</option>
+                <option value="5" selected>5 Marks</option>
+                <option value="10">10 Marks</option>
+              </select>
+            </label>
+            <button type="button" class="btn ex-btn" disabled>Generate Questions</button>
+          </div>
+
+          <div class="card ex-card" data-kind="mcq">
+            <div class="ex-top">
+              <span class="ex-icon"><svg class="ico"><use href="#i-check"/></svg></span>
+              <div><h3>MCQ Practice</h3><p>Pick answers and see the correct option with an explanation.</p></div>
+            </div>
+            <button type="button" class="btn ex-btn" disabled>Start MCQ Practice</button>
+          </div>
+
+          <div class="card ex-card" data-kind="mock">
+            <div class="ex-top">
+              <span class="ex-icon"><svg class="ico"><use href="#i-clock"/></svg></span>
+              <div><h3>Mock Test</h3><p>A timed practice exam, one question at a time, with a final score.</p></div>
+            </div>
+            <button type="button" class="btn ex-btn" disabled>Create Mock Test</button>
+          </div>
+
+          <div class="card ex-card" data-kind="flashcards">
+            <div class="ex-top">
+              <span class="ex-icon"><svg class="ico"><use href="#i-layers"/></svg></span>
+              <div><h3>Flashcards</h3><p>Flip through question-and-answer cards to revise quickly.</p></div>
+            </div>
+            <button type="button" class="btn ex-btn" disabled>Create Flashcards</button>
+          </div>
+
+          <div class="card ex-card" data-kind="short">
+            <div class="ex-top">
+              <span class="ex-icon"><svg class="ico"><use href="#i-edit"/></svg></span>
+              <div><h3>Short Answer Practice</h3><p>Write your own answers and get feedback from IBM Granite.</p></div>
+            </div>
+            <button type="button" class="btn ex-btn" disabled>Start Practice</button>
+          </div>
+
+          <div class="card ex-card" data-kind="planner">
+            <div class="ex-top">
+              <span class="ex-icon"><svg class="ico"><use href="#i-calendar"/></svg></span>
+              <div><h3>Study Planner</h3><p>A daily timetable that splits your topics into study sessions.</p></div>
+            </div>
+            <label class="ex-control">Study duration
+              <select class="ex-select" data-opt="days" aria-label="Study duration">
+                <option value="3">3 days</option>
+                <option value="5">5 days</option>
+                <option value="7" selected>7 days</option>
+                <option value="10">10 days</option>
+                <option value="14">14 days</option>
+              </select>
+            </label>
+            <button type="button" class="btn ex-btn" disabled>Generate Plan</button>
+          </div>
+        </div>
+
+        <div id="exam-results" class="ex-results hidden">
+          <div class="ex-panel hidden" id="exam-out-questions"></div>
+          <div class="ex-panel hidden" id="exam-out-mcq"></div>
+          <div class="ex-panel hidden" id="exam-out-mock"></div>
+          <div class="ex-panel hidden" id="exam-out-flashcards"></div>
+          <div class="ex-panel hidden" id="exam-out-short"></div>
+          <div class="ex-panel hidden" id="exam-out-planner"></div>
+        </div>
+      </section>
+      <!-- Notes Summary (full workspace page) -->
+      <section class="screen" id="screen-summary">
+        <button id="back-to-upload" class="btn-outline" type="button">&larr; Back to Upload</button>
+        <div class="summary-hero">
+          <span class="summary-hero-icon"><svg class="ico"><use href="#i-file"/></svg></span>
+          <div>
+            <div id="summary-title" class="eyebrow">Notes Summary</div>
+            <h1 id="summary-file" class="summary-file"></h1>
+          </div>
+        </div>
+
+        <!-- Summary view -->
+        <div id="summary-view">
+          <div id="summary-content" class="summary-content"></div>
+
+          <div id="companion" class="companion hidden">
+            <svg class="holo" viewBox="0 0 160 190" aria-hidden="true">
+              <defs>
+                <radialGradient id="holoHead" cx="40%" cy="30%" r="80%">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+                  <stop offset="0.55" stop-color="#e3d5ff" stop-opacity="0.85"/>
+                  <stop offset="1" stop-color="#b794f4" stop-opacity="0.7"/>
+                </radialGradient>
+                <linearGradient id="holoBody" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#d6c2ff" stop-opacity="0.85"/>
+                  <stop offset="1" stop-color="#9f7aea" stop-opacity="0.15"/>
+                </linearGradient>
+                <linearGradient id="holoCone" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0" stop-color="#b794f4" stop-opacity="0.45"/>
+                  <stop offset="1" stop-color="#b794f4" stop-opacity="0"/>
+                </linearGradient>
+                <pattern id="holoScan" width="4" height="4" patternUnits="userSpaceOnUse">
+                  <rect width="4" height="1.2" fill="#ffffff" opacity="0.35"/>
+                </pattern>
+              </defs>
+
+              <!-- projector base + light cone -->
+              <polygon class="holo-cone" points="44,166 116,166 98,100 62,100" fill="url(#holoCone)"/>
+              <ellipse class="holo-ring" cx="80" cy="168" rx="46" ry="9" fill="none" stroke="#b794f4" stroke-width="2"/>
+              <ellipse class="holo-ring r2" cx="80" cy="168" rx="30" ry="6" fill="none" stroke="#d6bcfa" stroke-width="2"/>
+              <ellipse cx="80" cy="168" rx="18" ry="3.5" fill="#9f7aea" opacity="0.8"/>
+
+              <!-- floating character -->
+              <g class="holo-figure">
+                <!-- antenna -->
+                <line x1="80" y1="28" x2="80" y2="16" stroke="#b794f4" stroke-width="3" stroke-linecap="round"/>
+                <circle class="holo-glow" cx="80" cy="13" r="5" fill="#f3e8ff" stroke="#9f7aea" stroke-width="2"/>
+                <!-- body -->
+                <path d="M62 112 h36 l-6 30 q-12 8 -24 0 z" fill="url(#holoBody)" stroke="#b794f4" stroke-width="1.5"/>
+                <path d="M62 112 h36 l-6 30 q-12 8 -24 0 z" fill="url(#holoScan)"/>
+                <circle cx="80" cy="126" r="4" fill="#f3e8ff" stroke="#9f7aea" stroke-width="1.5"/>
+                <!-- arms -->
+                <ellipse cx="54" cy="124" rx="6" ry="9" fill="#e3d5ff" stroke="#b794f4" stroke-width="1.5" transform="rotate(18 54 124)"/>
+                <ellipse cx="106" cy="124" rx="6" ry="9" fill="#e3d5ff" stroke="#b794f4" stroke-width="1.5" transform="rotate(-18 106 124)"/>
+                <!-- ears -->
+                <rect x="34" y="62" width="8" height="22" rx="4" fill="#d6bcfa" stroke="#9f7aea" stroke-width="1.5"/>
+                <rect x="118" y="62" width="8" height="22" rx="4" fill="#d6bcfa" stroke="#9f7aea" stroke-width="1.5"/>
+                <!-- head -->
+                <rect x="38" y="28" width="84" height="80" rx="38" fill="url(#holoHead)" stroke="#9f7aea" stroke-width="2"/>
+                <rect x="38" y="28" width="84" height="80" rx="38" fill="url(#holoScan)"/>
+                <!-- face -->
+                <rect x="50" y="48" width="60" height="42" rx="20" fill="#4c2a8a" opacity="0.88"/>
+                <g class="holo-eyes">
+                  <ellipse cx="68" cy="66" rx="6" ry="8" fill="#e9d8fd"/>
+                  <ellipse cx="92" cy="66" rx="6" ry="8" fill="#e9d8fd"/>
+                  <circle cx="70" cy="63" r="2" fill="#fff"/>
+                  <circle cx="94" cy="63" r="2" fill="#fff"/>
+                </g>
+                <path d="M70 79 Q80 88 90 79" fill="none" stroke="#e9d8fd" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="58" cy="78" r="4" fill="#f687b3" opacity="0.5"/>
+                <circle cx="102" cy="78" r="4" fill="#f687b3" opacity="0.5"/>
+                <!-- sparkles -->
+                <path class="spark s1" d="M24 40 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" fill="#d6bcfa"/>
+                <path class="spark s2" d="M132 30 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5z" fill="#e9d8fd"/>
+                <path class="spark s3" d="M130 96 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5z" fill="#b794f4"/>
+              </g>
+            </svg>
+            <div class="companion-text">
+              <h3>Your AI Companion</h3>
+              <p>I'm ready to help you understand your notes!</p>
+              <button id="start-chat-btn" class="btn btn-large" type="button" data-nav="ask">✦ Start AI Companion</button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

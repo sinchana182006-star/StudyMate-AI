@@ -1,0 +1,24 @@
+{% extends "auth_base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<h1>Welcome back</h1>
+<p class="auth-sub">Log in to continue your studies.</p>
+
+{% for message in messages %}<div class="form-success" role="status">{{ message }}</div>{% endfor %}
+<div id="form-error" class="form-error{% if not error %} hidden{% endif %}" role="alert">{{ error or "" }}</div>
+
+<form method="post" action="{{ url_for('login') }}" class="auth-form" data-validate="login" novalidate>
+  <label>Email ID
+    <input type="email" name="email" value="{{ email }}" placeholder="you@example.com" autocomplete="email" required autofocus>
+  </label>
+  <label>Password
+    <span class="pw-wrap">
+      <input type="password" name="password" id="password" placeholder="Enter your password" autocomplete="current-password" required>
+      <button type="button" class="pw-toggle" data-target="password" aria-pressed="false">Show</button>
+    </span>
+  </label>
+  <button type="submit" class="btn btn-large">Login</button>
+</form>
+
+<p class="auth-switch">New to StudyMate AI? <a href="{{ url_for('register') }}">Register</a></p>
+{% endblock %}

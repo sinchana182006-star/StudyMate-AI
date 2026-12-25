@@ -1,0 +1,4 @@
+Flask>=3.0
+pypdf>=4.0
+python-dotenv>=1.0
+ibm-watsonx-ai>=1.1
