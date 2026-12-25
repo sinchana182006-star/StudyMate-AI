@@ -1,63 +1,51 @@
-# StudyMate AI – Your Intelligent Study Companion
+# 🚀 StudyMate AI
+### Your Intelligent Study Companion
 
-A simple Flask web app that uses IBM Granite (via watsonx.ai) to help you study from your own PDF notes.
+**Turn your PDF notes into summaries, explanations and exam preparation with IBM Granite AI.**
 
-## Features
-- Register and log in (passwords are hashed; login uses Flask sessions). Each user sees only their own data
-- Dashboard with study overview, quick access and recent activity
-- Recent Conversations in the sidebar: every uploaded PDF is saved as a conversation (PDF, extracted text, summary, Ask AI chat, exam results and progress) that you can reopen or delete
-- Upload PDF notes (drag & drop or Choose PDF) and extract their text
-- Summarize notes into Overview, Key Points, Important Information and Conclusion, with an "AI Companion" chat
-- Ask AI: chat with your notes, plus tools to explain a topic, give real-life examples, simplify your notes, or translate an explanation (Hindi, Kannada, Tamil, Telugu, Malayalam, Marathi, Bengali, Spanish, French, German)
-- Exam Preparation workspace: important 2/5/10-mark questions, MCQ practice with explanations, a timed mock test with score, flashcards, short-answer practice evaluated by IBM Granite, and a day-by-day study planner
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11-blue?logo=python" />
+  <img src="https://img.shields.io/badge/Flask-Web%20App-black?logo=flask" />
+  <img src="https://img.shields.io/badge/AI-IBM%20Granite-1261FE" />
+  <img src="https://img.shields.io/badge/Database-SQLite-green" />
+</p>
 
-## Setup (Windows PowerShell)
+<p align="center">
+  <a href="#-features">Features</a> •
+  <a href="#-screenshots">Screenshots</a> •
+  <a href="#-technology-stack">Technology</a> •
+  <a href="#-installation-and-setup">Setup</a>
+</p>
 
-Run these from the project folder:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-Copy-Item .env.example .env
-```
-
-If PowerShell blocks activation, run once:
-`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
-
-Then open `.env` and fill in:
-
-| Variable | Description |
-|---|---|
-| `WATSONX_API_KEY` | Your IBM Cloud API key |
-| `WATSONX_PROJECT_ID` | Your watsonx.ai project ID |
-| `WATSONX_URL` | Region endpoint (default `https://us-south.ml.cloud.ibm.com`) |
-| `WATSONX_MODEL_ID` | Granite model (default `ibm/granite-3-8b-instruct`) |
-| `FLASK_SECRET_KEY` | Optional. Signs login sessions. If empty, a random key is created in `instance/` |
-
-Credentials are read from environment variables / `.env`. `.env` is git-ignored, so never commit it.
-If credentials are missing, the app shows a clear message on the page.
-
-## Run
-
-```powershell
-python app.py
-```
-
-Open http://127.0.0.1:5000 in your browser. You will see the Login page: click **Register** to create an account, then log in.
-
-Your data is stored in a local SQLite database at `instance/studymate.db` (created automatically, git-ignored), so your study history survives logout and server restarts. Logging out only ends your session; it never deletes saved conversations.
-
-## Notes
-- Only text-based PDFs are supported (scanned/image PDFs have no extractable text).
-- Very long notes are truncated to roughly the first 12,000 characters when sent to the AI.
-- Uploaded PDFs and their text are stored in the local database, linked to your account. Deleting a conversation removes its PDF, text, chat and exam data.
 ---
 
-## 🖥️ Project Screenshots
+## 💡 About the Project
+
+StudyMate AI is an intelligent study companion built using Flask and IBM Granite through watsonx.ai.
+
+It helps students learn more effectively by converting their own PDF notes into summaries, answering questions, generating exam questions and supporting interactive exam practice.
+
+## ✨ Features
+
+| Feature | Description |
+|---|---|
+| 🔐 User Authentication | Secure registration and login with password hashing |
+| 📊 Dashboard | Study overview, quick access and recent activity |
+| 📚 Recent Conversations | Reopen or delete saved study sessions |
+| 📤 PDF Upload | Upload PDF notes and extract text |
+| 📝 AI Summarization | Generate overview, key points, important information and conclusion |
+| 🤖 Ask AI | Ask questions, simplify topics and get real-life examples |
+| 🌐 Translation | Get explanations in multiple Indian and international languages |
+| 🎯 Exam Preparation | Generate 2, 5 and 10-mark questions |
+| 🧠 MCQ Practice | Practice multiple-choice questions with explanations |
+| ⏱️ Mock Test | Take timed tests and view scores |
+| 🃏 Flashcards | Learn using question-and-answer cards |
+| 📅 Study Planner | Create a day-by-day study plan |
+
+## 🖥️ Screenshots
 
 ### 🔐 Login Page
-![Login](screenshots/login.png)
+![Login Page](screenshots/login.png)
 
 ### 📊 Dashboard
 ![Dashboard](screenshots/Dashboard.png)
@@ -66,7 +54,7 @@ Your data is stored in a local SQLite database at `instance/studymate.db` (creat
 ![Upload Notes](screenshots/upload.png)
 
 ### 📝 Summarize Notes
-![Summary](screenshots/summary.png)
+![Summarize Notes](screenshots/summary.png)
 
 ### 🤖 Ask AI
 ![Ask AI](screenshots/askai.png)
@@ -74,4 +62,98 @@ Your data is stored in a local SQLite database at `instance/studymate.db` (creat
 ### 🎯 Exam Preparation
 ![Exam Preparation](screenshots/exam.png)
 
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming |
+| Flask | Web application framework |
+| IBM Granite | AI-powered study assistance |
+| IBM watsonx.ai | AI model access |
+| HTML, CSS, JavaScript | Frontend development |
+| SQLite | Database |
+| PyPDF | PDF text extraction |
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the repository
+
+```powershell
+git clone https://github.com/sinchana182006-star/StudyMate-AI.git
+cd StudyMate-AI
+```
+
+### 2. Create and activate virtual environment
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
+
+```powershell
+pip install -r requirements.txt
+```
+
+### 4. Configure environment variables
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Open `.env` and configure:
+
+| Variable | Description |
+|---|---|
+| `WATSONX_API_KEY` | IBM Cloud API key |
+| `WATSONX_PROJECT_ID` | watsonx.ai project ID |
+| `WATSONX_URL` | IBM watsonx.ai region endpoint |
+| `WATSONX_MODEL_ID` | Granite model ID |
+| `FLASK_SECRET_KEY` | Flask session secret |
+
+**Never upload your actual `.env` file or API keys to GitHub.**
+
+### 5. Run the application
+
+```powershell
+python app.py
+```
+
+Open your browser:
+
+http://127.0.0.1:5000
+
+Register an account and log in to start learning!
+
+## 🔒 Data and Privacy
+
+- Passwords are securely hashed.
+- Each user can access only their own study data.
+- Study conversations are stored in a local SQLite database.
+- Logging out does not delete saved conversations.
+- Deleting a conversation removes its associated study data.
+
+## 📝 Notes
+
+- Supports text-based PDFs.
+- Scanned/image-only PDFs may not have extractable text.
+- Very long notes are truncated to approximately 12,000 characters when sent to the AI.
+
 ---
+
+## 🎓 Project Information
+
+**Project Name:** StudyMate AI – Your Intelligent Study Companion
+
+**Problem Statement:** Smart Study Generator Agent – Problem Statement 13
+
+**AI Technology:** IBM Granite through watsonx.ai
+
+---
+
+<p align="center">
+  <b>📚 Learn Smarter. Prepare Better. Achieve More.</b>
+  <br>
+  Made with ❤️ using Python and IBM Granite
+</p>
